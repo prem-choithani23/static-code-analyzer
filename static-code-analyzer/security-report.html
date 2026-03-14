@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Analysis Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+    h1   { color: #b22222; }
+    table{ border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+    th   { background-color: #333; color: #fff; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    .CRITICAL { color: #b22222; font-weight: bold; }
+    .HIGH     { color: #cc5500; font-weight: bold; }
+    .MEDIUM   { color: #e6a000; }
+    .LOW      { color: #2e7d32; }
+  </style>
+</head>
+<body>
+<h1>Static Security Analysis Report</h1>
+<p>Generated: 2026-03-14 12:22:03</p>
+<p>Total Vulnerabilities Found: <strong>53</strong></p>
+<table>
+  <thead><tr>
+    <th>#</th><th>Type</th><th>File</th><th>Line</th>
+    <th>Severity</th><th>Description</th><th>Fix Suggestion</th>
+  </tr></thead>
+  <tbody>
+  <tr>
+    <td>1</td>
+    <td>XSS</td>
+    <td>AdminController.java</td>
+    <td>71</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>XSS</td>
+    <td>AdminController.java</td>
+    <td>84</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>SQL Injection</td>
+    <td>AdminController.java</td>
+    <td>61</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Hardcoded Secret</td>
+    <td>AdminController.java</td>
+    <td>30</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;adminPassword&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Hardcoded Secret</td>
+    <td>AdminController.java</td>
+    <td>31</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;apiKey&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Hardcoded Secret</td>
+    <td>AdminController.java</td>
+    <td>32</td>
+    <td class="LOW">LOW</td>
+    <td>Possible hardcoded credential in field &#x27;jwtSecret&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>Hardcoded Secret</td>
+    <td>AdminController.java</td>
+    <td>33</td>
+    <td class="LOW">LOW</td>
+    <td>Possible hardcoded credential in field &#x27;awsAccessKey&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Hardcoded Secret</td>
+    <td>AdminController.java</td>
+    <td>33</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.</td>
+    <td>Rotate this credential immediately. Store secrets in environment variables or a secrets manager.</td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>XSS</td>
+    <td>OrderController.java</td>
+    <td>75</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>SQL Injection</td>
+    <td>OrderController.java</td>
+    <td>35</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>SQL Injection</td>
+    <td>OrderController.java</td>
+    <td>46</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>12</td>
+    <td>SQL Injection</td>
+    <td>OrderController.java</td>
+    <td>62</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>XSS</td>
+    <td>ProductController.java</td>
+    <td>71</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>14</td>
+    <td>XSS</td>
+    <td>ProductController.java</td>
+    <td>80</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>15</td>
+    <td>XSS</td>
+    <td>ProductController.java</td>
+    <td>80</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>16</td>
+    <td>XSS</td>
+    <td>ProductController.java</td>
+    <td>91</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>17</td>
+    <td>SQL Injection</td>
+    <td>ProductController.java</td>
+    <td>33</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>18</td>
+    <td>SQL Injection</td>
+    <td>ProductController.java</td>
+    <td>42</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>19</td>
+    <td>SQL Injection</td>
+    <td>ProductController.java</td>
+    <td>61</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>20</td>
+    <td>XSS</td>
+    <td>ReportController.java</td>
+    <td>71</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>21</td>
+    <td>XSS</td>
+    <td>ReportController.java</td>
+    <td>81</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>22</td>
+    <td>XSS</td>
+    <td>ReportController.java</td>
+    <td>93</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>23</td>
+    <td>SQL Injection</td>
+    <td>ReportController.java</td>
+    <td>38</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>24</td>
+    <td>SQL Injection</td>
+    <td>ReportController.java</td>
+    <td>48</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>25</td>
+    <td>SQL Injection</td>
+    <td>ReportController.java</td>
+    <td>59</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>26</td>
+    <td>XSS</td>
+    <td>TemplateController.java</td>
+    <td>44</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>27</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>34</td>
+    <td class="HIGH">HIGH</td>
+    <td>Dangerous Thymeleaf directive detected — th:utext / th:insert / th:replace or dynamic attribute binding renders content without escaping.</td>
+    <td>Replace th:utext with th:text (HTML-escapes output). For th:insert/th:replace ensure fragment names are never user-controlled. For attribute bindings prefer th:classappend or dedicated safe directives.</td>
+  </tr>
+  <tr>
+    <td>28</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>34</td>
+    <td class="HIGH">HIGH</td>
+    <td>Generic template expression syntax detected ({{…}}, {%…%}, &lt;%=…%&gt;, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.</td>
+    <td>Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes.</td>
+  </tr>
+  <tr>
+    <td>29</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>44</td>
+    <td class="HIGH">HIGH</td>
+    <td>Dangerous Thymeleaf directive detected — th:utext / th:insert / th:replace or dynamic attribute binding renders content without escaping.</td>
+    <td>Replace th:utext with th:text (HTML-escapes output). For th:insert/th:replace ensure fragment names are never user-controlled. For attribute bindings prefer th:classappend or dedicated safe directives.</td>
+  </tr>
+  <tr>
+    <td>30</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>54</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>Unescaped Thymeleaf inline expression detected. [(…)] outputs raw HTML; __${…}__ pre-processes expressions before evaluation (SSTI/RCE risk).</td>
+    <td>Use [[…]] (escaped inline) instead of [(…)]. Never use __${userInput}__ — pre-processing allows arbitrary SpEL execution.</td>
+  </tr>
+  <tr>
+    <td>31</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>54</td>
+    <td class="HIGH">HIGH</td>
+    <td>Generic template expression syntax detected ({{…}}, {%…%}, &lt;%=…%&gt;, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.</td>
+    <td>Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes.</td>
+  </tr>
+  <tr>
+    <td>32</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>66</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>Unescaped Thymeleaf inline expression detected. [(…)] outputs raw HTML; __${…}__ pre-processes expressions before evaluation (SSTI/RCE risk).</td>
+    <td>Use [[…]] (escaped inline) instead of [(…)]. Never use __${userInput}__ — pre-processing allows arbitrary SpEL execution.</td>
+  </tr>
+  <tr>
+    <td>33</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>66</td>
+    <td class="HIGH">HIGH</td>
+    <td>Generic template expression syntax detected ({{…}}, {%…%}, &lt;%=…%&gt;, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.</td>
+    <td>Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes.</td>
+  </tr>
+  <tr>
+    <td>34</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>76</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>Dangerous FreeMarker directive detected. ?no_esc disables auto-escaping; &lt;#include&gt;/&lt;#import&gt; can load arbitrary files; ?interpret evaluates strings as FreeMarker templates (Remote Code Execution risk).</td>
+    <td>Enable auto-escaping globally in FreeMarker configuration (freemarker.core.HTMLOutputFormat). Remove ?no_esc. Validate and whitelist all template file names used with &lt;#include&gt;. Never call ?interpret on user-controlled data.</td>
+  </tr>
+  <tr>
+    <td>35</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>76</td>
+    <td class="HIGH">HIGH</td>
+    <td>Generic template expression syntax detected ({{…}}, {%…%}, &lt;%=…%&gt;, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.</td>
+    <td>Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes.</td>
+  </tr>
+  <tr>
+    <td>36</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>87</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>Dangerous FreeMarker directive detected. ?no_esc disables auto-escaping; &lt;#include&gt;/&lt;#import&gt; can load arbitrary files; ?interpret evaluates strings as FreeMarker templates (Remote Code Execution risk).</td>
+    <td>Enable auto-escaping globally in FreeMarker configuration (freemarker.core.HTMLOutputFormat). Remove ?no_esc. Validate and whitelist all template file names used with &lt;#include&gt;. Never call ?interpret on user-controlled data.</td>
+  </tr>
+  <tr>
+    <td>37</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>87</td>
+    <td class="HIGH">HIGH</td>
+    <td>Generic template expression syntax detected ({{…}}, {%…%}, &lt;%=…%&gt;, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.</td>
+    <td>Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes.</td>
+  </tr>
+  <tr>
+    <td>38</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>97</td>
+    <td class="HIGH">HIGH</td>
+    <td>Dangerous Apache Velocity directive detected. #include/#parse allows file inclusion; #evaluate renders a string as a Velocity template at runtime (SSTI / potential RCE); #macro can be abused in chain attacks.</td>
+    <td>Never pass user-controlled strings to #evaluate or #parse. Whitelist permitted template file names. Use Velocity SecureUberspector to restrict accessible methods.</td>
+  </tr>
+  <tr>
+    <td>39</td>
+    <td>Template Injection</td>
+    <td>TemplateController.java</td>
+    <td>107</td>
+    <td class="HIGH">HIGH</td>
+    <td>Dangerous Apache Velocity directive detected. #include/#parse allows file inclusion; #evaluate renders a string as a Velocity template at runtime (SSTI / potential RCE); #macro can be abused in chain attacks.</td>
+    <td>Never pass user-controlled strings to #evaluate or #parse. Whitelist permitted template file names. Use Velocity SecureUberspector to restrict accessible methods.</td>
+  </tr>
+  <tr>
+    <td>40</td>
+    <td>XSS</td>
+    <td>UserController.java</td>
+    <td>70</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>41</td>
+    <td>XSS</td>
+    <td>UserController.java</td>
+    <td>79</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>42</td>
+    <td>XSS</td>
+    <td>UserController.java</td>
+    <td>79</td>
+    <td class="HIGH">HIGH</td>
+    <td>User-controlled input flows into HTML output</td>
+    <td>Escape output using HtmlUtils.htmlEscape() or OWASP Encoder</td>
+  </tr>
+  <tr>
+    <td>43</td>
+    <td>SQL Injection</td>
+    <td>UserController.java</td>
+    <td>32</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>44</td>
+    <td>SQL Injection</td>
+    <td>UserController.java</td>
+    <td>40</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input passed to String.format() for SQL construction — format strings do not sanitize SQL</td>
+    <td>Replace String.format SQL construction with PreparedStatement parameterized queries</td>
+  </tr>
+  <tr>
+    <td>45</td>
+    <td>SQL Injection</td>
+    <td>UserController.java</td>
+    <td>60</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>User input directly concatenated into SQL query — no PreparedStatement detected</td>
+    <td>Use PreparedStatement with parameterized queries: conn.prepareStatement(&quot;SELECT * FROM t WHERE id = ?&quot;) then stmt.setString(1, userInput)</td>
+  </tr>
+  <tr>
+    <td>46</td>
+    <td>Hardcoded Secret</td>
+    <td>SearchService.java</td>
+    <td>26</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;dbPassword&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>47</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>22</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;stripeSecretKey&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>48</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>23</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;sendgridApiKey&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>49</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>23</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.</td>
+    <td>Rotate this credential immediately. Store secrets in environment variables or a secrets manager.</td>
+  </tr>
+  <tr>
+    <td>50</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>24</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;githubToken&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>51</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>25</td>
+    <td class="HIGH">HIGH</td>
+    <td>Possible hardcoded credential in field &#x27;databasePassword&#x27;. Secrets should never be stored in source code.</td>
+    <td>Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault).</td>
+  </tr>
+  <tr>
+    <td>52</td>
+    <td>Hardcoded Secret</td>
+    <td>ConfigProperties.java</td>
+    <td>26</td>
+    <td class="CRITICAL">CRITICAL</td>
+    <td>String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.</td>
+    <td>Rotate this credential immediately. Store secrets in environment variables or a secrets manager.</td>
+  </tr>
+  <tr>
+    <td>53</td>
+    <td>Security Misconfiguration</td>
+    <td>Project-level</td>
+    <td>0</td>
+    <td class="HIGH">HIGH</td>
+    <td>No Spring Security configuration detected in the project. All endpoints may be publicly accessible without authentication or authorization.</td>
+    <td>Add Spring Security: either a @Configuration class with a SecurityFilterChain bean (@EnableWebSecurity), or extend WebSecurityConfigurerAdapter (deprecated). At minimum, ensure all sensitive endpoints require authentication.</td>
+  </tr>
+  </tbody>
+</table>
+</body></html>

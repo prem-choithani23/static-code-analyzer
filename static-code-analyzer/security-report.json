@@ -1,0 +1,487 @@
+{
+  "scan_summary" : {
+    "total_vulnerabilities" : 53,
+    "critical" : 20,
+    "high" : 31,
+    "medium" : 0,
+    "low" : 2
+  },
+  "vulnerabilities" : [ {
+    "type" : "XSS",
+    "file" : "AdminController.java",
+    "line" : 71,
+    "source" : "[message]",
+    "sink" : "\"<html><body>\" + \"<script>var adminMsg = '\" + message + \"';\" + \"document.getElementById('msg').innerText = adminMsg;</script>\" + \"<div id='msg'></div>\" + \"</body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "AdminController.java",
+    "line" : 84,
+    "source" : "[ip]",
+    "sink" : "\"<div>Request from IP: \" + ip + \"</div>\" + \"<p>Admin panel is operational</p>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "AdminController.java",
+    "line" : 61,
+    "source" : "[query, tableName]",
+    "sink" : "\"CREATE TABLE IF NOT EXISTS \" + tableName + \" (id INT PRIMARY KEY, event VARCHAR(255), ts TIMESTAMP)\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "AdminController.java",
+    "line" : 30,
+    "source" : "Field: adminPassword",
+    "sink" : "String literal: \"su****3!\"",
+    "description" : "Possible hardcoded credential in field 'adminPassword'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "AdminController.java",
+    "line" : 31,
+    "source" : "Field: apiKey",
+    "sink" : "String literal: \"sk****no\"",
+    "description" : "Possible hardcoded credential in field 'apiKey'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "AdminController.java",
+    "line" : 32,
+    "source" : "Field: jwtSecret",
+    "sink" : "String literal: \"ey****ng\"",
+    "description" : "Possible hardcoded credential in field 'jwtSecret'. Secrets should never be stored in source code.",
+    "severity" : "LOW",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "AdminController.java",
+    "line" : 33,
+    "source" : "Field: awsAccessKey",
+    "sink" : "String literal: \"AK****34\"",
+    "description" : "Possible hardcoded credential in field 'awsAccessKey'. Secrets should never be stored in source code.",
+    "severity" : "LOW",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "AdminController.java",
+    "line" : 33,
+    "source" : "Field: awsAccessKey",
+    "sink" : "String literal matching secret pattern",
+    "description" : "String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Rotate this credential immediately. Store secrets in environment variables or a secrets manager."
+  }, {
+    "type" : "XSS",
+    "file" : "OrderController.java",
+    "line" : 75,
+    "source" : "[searchQuery]",
+    "sink" : "\"<h2>Results for: \" + searchQuery + \"</h2>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "OrderController.java",
+    "line" : 35,
+    "source" : "[quantity, query, userId, productName]",
+    "sink" : "\"INSERT INTO orders (product, qty, user_id) VALUES ('\" + productName + \"', \" + quantity + \", \" + userId + \")\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "OrderController.java",
+    "line" : 46,
+    "source" : "[query, orders, status]",
+    "sink" : "\"SELECT * FROM orders WHERE status = '\" + status + \"' ORDER BY created_at DESC\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "OrderController.java",
+    "line" : 62,
+    "source" : "[notes, query, id, status]",
+    "sink" : "\"UPDATE orders SET status = '\" + status + \"', notes = '\" + notes + \"' WHERE id = \" + id",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "XSS",
+    "file" : "ProductController.java",
+    "line" : 71,
+    "source" : "[userAgent]",
+    "sink" : "\"<div>Request from: \" + userAgent + \"</div>\" + \"<p>Products loaded successfully</p>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "ProductController.java",
+    "line" : 80,
+    "source" : "[session]",
+    "sink" : "\"<html><body>\" + \"<p>Session: \" + session + \"</p>\" + \"<p>Welcome to the product dashboard</p>\" + \"</body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "ProductController.java",
+    "line" : 80,
+    "source" : "[session]",
+    "sink" : "\"<html><body>\" + \"<p>Session: \" + session + \"</p>\" + \"<p>Welcome to the product dashboard</p>\" + \"</body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "ProductController.java",
+    "line" : 91,
+    "source" : "[body]",
+    "sink" : "\"<div class='review'><p>\" + comment + \"</p></div>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ProductController.java",
+    "line" : 33,
+    "source" : "[query, category]",
+    "sink" : "\"SELECT id, name, price FROM products WHERE category = '\" + category + \"'\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ProductController.java",
+    "line" : 42,
+    "source" : "[query, tableName]",
+    "sink" : "\"DELETE FROM \" + tableName + \" WHERE archived = 1\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ProductController.java",
+    "line" : 61,
+    "source" : "[query, id]",
+    "sink" : "\"DELETE FROM products WHERE id = \" + id",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "XSS",
+    "file" : "ReportController.java",
+    "line" : 71,
+    "source" : "[file, description]",
+    "sink" : "\"<div>Uploaded: <b>\" + originalName + \"</b></div>\" + \"<p>Description: \" + description + \"</p>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "ReportController.java",
+    "line" : 81,
+    "source" : "[title]",
+    "sink" : "\"<html><body><h1>Report: \" + title + \"</h1></body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "ReportController.java",
+    "line" : 93,
+    "source" : "[filter]",
+    "sink" : "\"<div>Export filter applied: <p>\" + sanitizedFilter + \"</p></div>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ReportController.java",
+    "line" : 38,
+    "source" : "[query, type]",
+    "sink" : "\"SELECT type, COUNT(*) FROM reports WHERE type = '\" + type + \"' GROUP BY type\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ReportController.java",
+    "line" : 48,
+    "source" : "[olderThan, scope, query]",
+    "sink" : "\"DELETE FROM reports WHERE scope = '\" + scope + \"' AND created_at < '\" + olderThan + \"'\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "ReportController.java",
+    "line" : 59,
+    "source" : "[query, keyword, category]",
+    "sink" : "\"SELECT * FROM reports WHERE title LIKE '%\" + keyword + \"%' AND category = '\" + category + \"'\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "XSS",
+    "file" : "TemplateController.java",
+    "line" : 44,
+    "source" : "[fragment]",
+    "sink" : "\"<div th:insert=\\\"fragments/\" + fragment + \" :: content\\\"></div>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 34,
+    "source" : "Template expression",
+    "sink" : "Thymeleaf directive",
+    "description" : "Dangerous Thymeleaf directive detected — th:utext / th:insert / th:replace or dynamic attribute binding renders content without escaping.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Replace th:utext with th:text (HTML-escapes output). For th:insert/th:replace ensure fragment names are never user-controlled. For attribute bindings prefer th:classappend or dedicated safe directives."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 34,
+    "source" : "Generic template expression",
+    "sink" : "Template expression syntax",
+    "description" : "Generic template expression syntax detected ({{…}}, {%…%}, <%=…%>, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 44,
+    "source" : "Template expression",
+    "sink" : "Thymeleaf directive",
+    "description" : "Dangerous Thymeleaf directive detected — th:utext / th:insert / th:replace or dynamic attribute binding renders content without escaping.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Replace th:utext with th:text (HTML-escapes output). For th:insert/th:replace ensure fragment names are never user-controlled. For attribute bindings prefer th:classappend or dedicated safe directives."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 54,
+    "source" : "Template inline expression",
+    "sink" : "Thymeleaf unescaped inline or pre-processed expression",
+    "description" : "Unescaped Thymeleaf inline expression detected. [(…)] outputs raw HTML; __${…}__ pre-processes expressions before evaluation (SSTI/RCE risk).",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use [[…]] (escaped inline) instead of [(…)]. Never use __${userInput}__ — pre-processing allows arbitrary SpEL execution."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 54,
+    "source" : "Generic template expression",
+    "sink" : "Template expression syntax",
+    "description" : "Generic template expression syntax detected ({{…}}, {%…%}, <%=…%>, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 66,
+    "source" : "Template inline expression",
+    "sink" : "Thymeleaf unescaped inline or pre-processed expression",
+    "description" : "Unescaped Thymeleaf inline expression detected. [(…)] outputs raw HTML; __${…}__ pre-processes expressions before evaluation (SSTI/RCE risk).",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use [[…]] (escaped inline) instead of [(…)]. Never use __${userInput}__ — pre-processing allows arbitrary SpEL execution."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 66,
+    "source" : "Generic template expression",
+    "sink" : "Template expression syntax",
+    "description" : "Generic template expression syntax detected ({{…}}, {%…%}, <%=…%>, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 76,
+    "source" : "Template expression",
+    "sink" : "FreeMarker directive",
+    "description" : "Dangerous FreeMarker directive detected. ?no_esc disables auto-escaping; <#include>/<#import> can load arbitrary files; ?interpret evaluates strings as FreeMarker templates (Remote Code Execution risk).",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Enable auto-escaping globally in FreeMarker configuration (freemarker.core.HTMLOutputFormat). Remove ?no_esc. Validate and whitelist all template file names used with <#include>. Never call ?interpret on user-controlled data."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 76,
+    "source" : "Generic template expression",
+    "sink" : "Template expression syntax",
+    "description" : "Generic template expression syntax detected ({{…}}, {%…%}, <%=…%>, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 87,
+    "source" : "Template expression",
+    "sink" : "FreeMarker directive",
+    "description" : "Dangerous FreeMarker directive detected. ?no_esc disables auto-escaping; <#include>/<#import> can load arbitrary files; ?interpret evaluates strings as FreeMarker templates (Remote Code Execution risk).",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Enable auto-escaping globally in FreeMarker configuration (freemarker.core.HTMLOutputFormat). Remove ?no_esc. Validate and whitelist all template file names used with <#include>. Never call ?interpret on user-controlled data."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 87,
+    "source" : "Generic template expression",
+    "sink" : "Template expression syntax",
+    "description" : "Generic template expression syntax detected ({{…}}, {%…%}, <%=…%>, ${…}). If user-controlled data reaches a template engine evaluation context this can lead to Server-Side Template Injection and Remote Code Execution.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Identify which template engine processes this expression. Enable strict auto-escaping. Separate user data from template logic — never concatenate user input into template strings; always pass data as model attributes."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 97,
+    "source" : "Template expression",
+    "sink" : "Velocity directive",
+    "description" : "Dangerous Apache Velocity directive detected. #include/#parse allows file inclusion; #evaluate renders a string as a Velocity template at runtime (SSTI / potential RCE); #macro can be abused in chain attacks.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Never pass user-controlled strings to #evaluate or #parse. Whitelist permitted template file names. Use Velocity SecureUberspector to restrict accessible methods."
+  }, {
+    "type" : "Template Injection",
+    "file" : "TemplateController.java",
+    "line" : 107,
+    "source" : "Template expression",
+    "sink" : "Velocity directive",
+    "description" : "Dangerous Apache Velocity directive detected. #include/#parse allows file inclusion; #evaluate renders a string as a Velocity template at runtime (SSTI / potential RCE); #macro can be abused in chain attacks.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Never pass user-controlled strings to #evaluate or #parse. Whitelist permitted template file names. Use Velocity SecureUberspector to restrict accessible methods."
+  }, {
+    "type" : "XSS",
+    "file" : "UserController.java",
+    "line" : 70,
+    "source" : "[term]",
+    "sink" : "\"<h1>Search results for: \" + term + \"</h1>\" + \"<div>No users found matching your query.</div>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "UserController.java",
+    "line" : 79,
+    "source" : "[filter]",
+    "sink" : "\"<html><body><div>Active filter: \" + filter + \"</div></body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "XSS",
+    "file" : "UserController.java",
+    "line" : 79,
+    "source" : "[filter]",
+    "sink" : "\"<html><body><div>Active filter: \" + filter + \"</div></body></html>\"",
+    "description" : "User-controlled input flows into HTML output",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Escape output using HtmlUtils.htmlEscape() or OWASP Encoder"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "UserController.java",
+    "line" : 32,
+    "source" : "[query, name]",
+    "sink" : "\"SELECT * FROM users WHERE name = '\" + name + \"'\"",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "UserController.java",
+    "line" : 40,
+    "source" : "[query, id]",
+    "sink" : "String.format(\"SELECT * FROM users WHERE id = %s\", id)",
+    "description" : "User input passed to String.format() for SQL construction — format strings do not sanitize SQL",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Replace String.format SQL construction with PreparedStatement parameterized queries"
+  }, {
+    "type" : "SQL Injection",
+    "file" : "UserController.java",
+    "line" : 60,
+    "source" : "[query, id, email]",
+    "sink" : "\"UPDATE users SET email = '\" + email + \"' WHERE id = \" + id",
+    "description" : "User input directly concatenated into SQL query — no PreparedStatement detected",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Use PreparedStatement with parameterized queries: conn.prepareStatement(\"SELECT * FROM t WHERE id = ?\") then stmt.setString(1, userInput)"
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "SearchService.java",
+    "line" : 26,
+    "source" : "Field: dbPassword",
+    "sink" : "String literal: \"Pr****4!\"",
+    "description" : "Possible hardcoded credential in field 'dbPassword'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 22,
+    "source" : "Field: stripeSecretKey",
+    "sink" : "String literal: \"sk****dc\"",
+    "description" : "Possible hardcoded credential in field 'stripeSecretKey'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 23,
+    "source" : "Field: sendgridApiKey",
+    "sink" : "String literal: \"SG****67\"",
+    "description" : "Possible hardcoded credential in field 'sendgridApiKey'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 23,
+    "source" : "Field: sendgridApiKey",
+    "sink" : "String literal matching secret pattern",
+    "description" : "String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Rotate this credential immediately. Store secrets in environment variables or a secrets manager."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 24,
+    "source" : "Field: githubToken",
+    "sink" : "String literal: \"gh****Q7\"",
+    "description" : "Possible hardcoded credential in field 'githubToken'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 25,
+    "source" : "Field: databasePassword",
+    "sink" : "String literal: \"my****IT\"",
+    "description" : "Possible hardcoded credential in field 'databasePassword'. Secrets should never be stored in source code.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Move to environment variable (System.getenv()), application.properties (excluded from VCS), or a secrets manager (Vault, AWS SSM, Azure Key Vault)."
+  }, {
+    "type" : "Hardcoded Secret",
+    "file" : "ConfigProperties.java",
+    "line" : 26,
+    "source" : "Field: encryptionKey",
+    "sink" : "String literal matching secret pattern",
+    "description" : "String literal matches a known secret format (AWS key, GitHub PAT, JWT, or high-entropy hex). If this is a real credential, it must be rotated immediately.",
+    "severity" : "CRITICAL",
+    "fixSuggestion" : "Rotate this credential immediately. Store secrets in environment variables or a secrets manager."
+  }, {
+    "type" : "Security Misconfiguration",
+    "file" : "Project-level",
+    "line" : 0,
+    "source" : "Application Configuration",
+    "sink" : "Spring Security",
+    "description" : "No Spring Security configuration detected in the project. All endpoints may be publicly accessible without authentication or authorization.",
+    "severity" : "HIGH",
+    "fixSuggestion" : "Add Spring Security: either a @Configuration class with a SecurityFilterChain bean (@EnableWebSecurity), or extend WebSecurityConfigurerAdapter (deprecated). At minimum, ensure all sensitive endpoints require authentication."
+  } ]
+}
